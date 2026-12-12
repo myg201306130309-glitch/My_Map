@@ -50,7 +50,7 @@ const panel=E('section',undefined,'panel highlight');panel.append(E('h2','지금
 const solutions=E('div');main.append(solutions);s.solutions||={};s.solutions[s.topic]||={};MyMapSolutionUI.mount(solutions,{topic:s.topic,persona:s.persona,first:s.answers[s.topic]?.[d.topics[s.topic].questions[0].id]},s.solutions[s.topic]);
 const remaining=E('details',undefined,'panel');remaining.append(E('summary','다음 순서와 판단 기준 보기'));const ol=E('ol');p.actions.slice(1).forEach(a=>ol.append(E('li',a)));remaining.append(ol,P(p.proof),P('지켜야 할 조건: '+(s.values.boundary||'아직 정하지 않음')));main.append(remaining);
 const tools=E('details',undefined,'panel');tools.append(E('summary','필요하면 숫자·시간·경험 비교하기'));tools.addEventListener('toggle',()=>{if(tools.open)WCResearch.record('tool_opened');});const before=main.children.length;if(['salary','loss'].includes(s.topic))cashTool();else if(s.topic==='care')timeTool();else if(s.topic==='unclear')concernTool();else comparisonTool();while(main.children.length>before)tools.append(main.children[before]);main.append(tools);
-main.append(B('실행 지도 내려받기',()=>download(p),'quiet'));
+main.append(B('실행 지도 내려받기 · HTML',download,'primary'),B('인쇄 / PDF로 저장',()=>{const w=window.open('','_blank');if(!w){alert('실행 지도를 내려받아 파일 안의 인쇄 버튼을 사용하세요.');return;}w.document.write(mapReport(d,s,label,fieldLabels));w.document.close();w.focus();w.print();},'quiet'));
 s.careStates||={};s.careStates[s.topic]||={};const care=E('details',undefined,'panel');care.append(E('summary','마음이 걸려 행동하기 어렵다면 · 선택'));let mounted=false;care.addEventListener('toggle',()=>{if(care.open&&!mounted){mounted=true;const state=s.careStates[s.topic];if(!state.phase){state.module=MyMapCare.recommended({topic:s.topic});state.phase='concern';}care.append(P('성인 대상 자기관리 체험이며 진단·치료를 대신하지 않습니다. 전문가 검토 전이며 응답은 전송하지 않습니다.'));MyMapCareUI.mount(care,{topic:s.topic,persona:s.persona},state);}});main.append(care);
 const other=E('details',undefined,'panel');other.append(E('summary','다른 고민도 이어서 확인하기'));for(const k of s.selected.filter(k=>k!==s.topic))other.append(B(label(k),()=>{s.topic=k;s.answers[k]||={};qi=0;view='question';render();}));other.append(B('고민 추가·우선순위 바꾸기',()=>{view='concerns';render();},'quiet'));main.append(other);MyMapBeta.feedback(main);
 }
@@ -58,5 +58,60 @@ function cashTool(){const box=E('section',undefined,'panel');box.append(E('h2','
 function timeTool(){const box=E('section',undefined,'panel');box.append(E('h2','시간·돌봄 공백 비교'),P('단위: 시간/주. 근무시간·초과근무·통근을 중복 없이 입력하세요. 주간 총시간과 특정 요일의 공백은 별도로 확인합니다.'));for(const [k,l] of [['workA','현재 주간 기본 근무시간'],['workB','변경 후 주간 기본 근무시간'],['commuteA','현재 주간 왕복 통근시간 합계'],['commuteB','변경 후 주간 왕복 통근시간 합계'],['extraHoursA','현재 주간 초과근무시간'],['extraHoursB','변경 후 주간 초과근무시간']])field(box,l,k,'number');const out=P('');box.append(B('주간 시간 비교하기',()=>{const r=MyMapDecision.hours(s.values);out.textContent=r?`현재 ${r.a}시간 / 변경 후 ${r.b}시간 / 주간 차이 ${r.change}시간. 이것만으로 돌봄 가능 여부를 판단하지 마세요.`:'모든 시간을 입력하고 합계가 주 168시간 이내인지 확인해 주세요.';s.values.hours_result=out.textContent;},'primary'),out,E('h3','요일별 돌봄 공백'),P('같은 날 기준입니다. 야간을 넘어가는 일정은 아래 메모에 별도 기록하세요.'));for(const day of ['월','화','수','목','금','토','일']){const row=E('section');row.append(E('h3',day+'요일'));field(row,'현재 귀가 가능 시각',day+'A','time');field(row,'변경 후 귀가 가능 시각',day+'B','time');field(row,'돌봄이 시작되어야 하는 시각',day+'C','time');box.append(row);}const daily=P('');box.append(B('요일별 공백 확인',()=>{daily.textContent=['월','화','수','목','금','토','일'].map(day=>{const a=MyMapDecision.gap(s.values[day+'A'],s.values[day+'C']),b=MyMapDecision.gap(s.values[day+'B'],s.values[day+'C']);return `${day}: 현재 ${a===null?'미확인':a+'분'}, 변경 후 ${b===null?'미확인':b+'분'}`;}).join(' / ');s.values.care_result=daily.textContent;},'primary'),daily);field(box,'공백을 맡을 사람·서비스와 확인된 시간 또는 야간 일정','care_cover','textarea');main.append(box);}
 function comparisonTool(){const box=E('section',undefined,'panel');const role=s.topic==='role',apply=s.topic==='application',interview=s.topic==='interview';box.append(E('h2',role?'새 업무와 내 경험 대조표':apply?'공고 조건과 경험 증거표':interview?'면접 답변 작성 도구':'선택 조건 비교표'));const prompts=role?['새 직무의 실제 업무','내가 해본 유사 업무와 증거','부족한 역량·교육 지원·확인할 질문']:apply?['공고의 필수 조건','본인 역할·행동·결과·증빙','부족한 증거와 보완 작업']:interview?['막힌 면접 질문','상황·내 역할·행동·결과','직무 연결·예상 추가 질문']:['비교 기준 또는 업무','선택지 A의 확인한 내용','선택지 B의 확인한 내용'];for(let row=1;row<=3;row++){box.append(E('h3','항목 '+row));prompts.forEach((x,i)=>field(box,x,s.topic+'_row'+row+'_'+i,'textarea'));}box.append(P('확인하지 않은 내용은 미확인으로 남기세요. 아래 다운로드에 작성한 내용이 함께 담깁니다.'));main.append(box);}
 function concernTool(){const box=E('section',undefined,'panel');box.append(E('h2','내 고민을 하나씩 나누기'));for(let row=1;row<=3;row++){field(box,'고민 '+row,'concern_'+row,'textarea','예: 새 직무가 낯설어 잘할 자신이 없어요');field(box,'이 고민의 핵심 단어','factor_'+row,'text','예: 직무 적응 / 소득 / 돌봄 시간');}box.append(P('정리한 단어에 맞는 고민을 아래에서 추가하면 구체적인 질문으로 이동합니다. 글을 자동으로 분석하거나 원인을 진단하지 않습니다.'));main.append(box);}
-function download(p){WCResearch.record('plan_downloaded');const parts=['MyMap 실행 지도 · 질문 버전 '+d.version,d.personas[s.persona].label,d.personas[s.persona].stages[s.stage].label,'선택한 고민: '+s.selected.map(label).join(' / '),'우선 고민: '+label(s.topic),...s.selected.filter(k=>s.answers[k]&&Object.keys(s.answers[k]).length).flatMap(k=>{const prior=MyMapDecision.plan(d,{...s,topic:k});return ['고민: '+label(k),...prior.reason.map(r=>r.question+' → '+r.answer)];}),...p.actions.map((a,i)=>(i+1)+'. '+a),'다음 판단 기준: '+p.proof,'선택한 연결·문의 문장:',...(Object.entries(s.solutions||{}).flatMap(([k,v])=>[label(k),v.solutionSummary||'',v.solutionWhen||''])),'작성한 비교·실행 내용:',...Object.entries(s.values).map(([k,v])=>(fieldLabels[k]||({boundary:'양보할 수 없는 조건',cash_result:'월 잔액 계산',hours_result:'주간 시간 계산',care_result:'요일별 돌봄 공백'}[k])||k)+': '+(v||'미확인')),'개인 입력 자료입니다. 공유 전 개인정보를 확인하세요.'];outputText=parts.join('\n\n');const a=E('a');a.href=URL.createObjectURL(new Blob([outputText],{type:'text/plain;charset=utf-8'}));a.download='MyMap-action-map.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function mapReport(d,s,label,fieldLabels){
+ const v=s.values,D=MyMapDecision,who=d.personas[s.persona],keys=[s.topic,...s.selected.filter(k=>k!==s.topic)];
+ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const show=x=>String(x??'').trim()?esc(x):'미확인';
+ const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+show(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const num=x=>x==null?'미확인':x.toLocaleString('ko-KR',{maximumFractionDigits:2});
+ const pair=(name,a,b)=>[name,num(a),num(b),a==null||b==null?'미확인':(b>a?'+':'')+num(b-a)];
+ const plan=k=>{const p=D.plan(d,{...s,topic:k});return {...p,actions:p.actions.map(a=>a.replace('아래 월 잔액 계산기에','MyMap 월 잔액 계산기에').replace('아래 시간 비교에','MyMap 시간 비교 도구에').replace('아래 비교표에','MyMap 비교 도구에').replace('인가요?에 “','인가요?”에 “').replace('추가 확인 항목: ','추가 확인 항목: “').replace('인가요?”에 “','인가요?에 “').replace('?에 “','?”에 “'))};};
+ const done=k=>D.questions(d,{...s,topic:k}).every(q=>q.options.some(o=>o.id===s.answers[k]?.[q.id]));
+ const heading=k=>esc(d.topics[k].factor);
+ const route=keys.map((k,i)=>'<article><small>'+(i?done(k)?'함께 확인한 고민':'이어서 볼 고민':'우선 고민')+'</small><h3>'+heading(k)+'</h3>'+esc(label(k))+
+ (s.answers[k]?'<ol>'+D.questions(d,{...s,topic:k}).map(q=>'<li><span>'+esc(q.title)+'</span><b>'+show(q.options.find(o=>o.id===s.answers[k][q.id])?.label)+'</b></li>').join('')+'</ol>':'')+'</article>').join('');
+ let compare=table(['고민','확인한 내용','다음 행동'],keys.map(k=>[d.topics[k].factor,done(k)?plan(k).reason[0].answer:'아직 확인 전',done(k)?plan(k).actions[0]:'해당 고민의 질문 이어가기']));
+ for(const [id,title,fields,fn,total] of [
+ ['salary','월 소득과 지출 · 만원',[['income','실수령액'],['fixed','필수 지출'],['extra','통근·돌봄비']],D.cash,'월 잔액'],
+ ['care','주간 시간 · 시간',[['work','근무'],['commute','통근'],['extraHours','초과근무']],D.hours,'총 소요 시간']]){
+ if(!keys.includes(id)&&!(id==='salary'&&keys.includes('loss')))continue;
+ const r=fn(v),rows=fields.map(([k,n])=>pair(n,D.number(v[k+'A']),D.number(v[k+'B'])));
+ rows.push(pair(total,r?.a,r?.b));compare+='<h3>'+title+'</h3>'+table(['항목','현재','변경 후','차이'],rows);
+ if(!r)compare+='<p>총계 미확인 · 빈칸은 0으로 계산하지 않습니다. 입력값과 단위를 확인하세요.</p>';
+ if(id==='salary')compare+='<p>변경 후 금액의 근거: '+show(v.pay_source)+'</p>';
+ else{
+ const days=Array.from('월화수목금토일').filter(t=>['A','B','C'].some(x=>v[t+x]));
+ if(days.length)compare+='<h3>요일별 돌봄 공백 · 분</h3>'+table(['요일','시작','현재 귀가','변경 귀가','현재 공백','변경 공백'],days.map(t=>[t,v[t+'C'],v[t+'A'],v[t+'B'],num(D.gap(v[t+'A'],v[t+'C'])),num(D.gap(v[t+'B'],v[t+'C']))]));
+ if(v.care_cover)compare+='<p>'+esc(v.care_cover)+'</p>';
+ }}
+ for(const k of keys){
+ if(['salary','loss','care'].includes(k))continue;
+ const unclear=k==='unclear',heads=unclear?['내 고민','핵심 단어']:[0,1,2].map(i=>fieldLabels[k+'_row1_'+i]);
+ const rows=[1,2,3].map(j=>unclear?[v['concern_'+j],v['factor_'+j]]:heads.map((_,i)=>v[k+'_row'+j+'_'+i])).filter(row=>row.some(Boolean));
+ if(rows.length)compare+='<h3>'+heading(k)+' · 내 비교표</h3>'+table(heads,rows);
+ }
+ const steps=keys.filter(done).map(k=>{
+ const [title,url,...msg]=(s.solutions?.[k]?.solutionSummary||'').split('\n');
+ return '<section><h3>'+heading(k)+'</h3>'+plan(k).actions.map((a,i)=>'<div class="step"><em>'+String(i+1).padStart(2,'0')+'</em>'+esc(a)+'</div>').join('')+'<aside>판단 기준 · '+esc(plan(k).proof)+'</aside>'+
+ (title?'<h4>'+esc(title)+' · '+esc(s.solutions[k].solutionWhen)+'</h4>'+(/^https:\/\//i.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">관련 서비스 열기 ↗</a>':'')+'<p class="memo">'+esc(msg.join('\n'))+'</p>':'')+'</section>';
+ }).join('');
+ return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>MyMap · 나의 실행 지도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f2;color:#183748;font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:920px;margin:28px auto;background:white;padding:5%;border-radius:24px}header{background:#123348;color:white;padding:28px;border-radius:18px}header b,small,em,a{color:#00776e;font-weight:750}header b{color:#92e7d7}time{float:right;font-size:13px}h1{font-size:clamp(25px,4vw,38px);margin:16px 0 6px}h2{font-size:23px;margin:36px 0 16px;border-bottom:2px solid #183748;padding-bottom:9px}h3{margin:16px 0 6px}aside,.memo{padding:16px;background:#e6f6f1;border-radius:10px;margin:12px 0;white-space:pre-wrap}.root{background:#1a5560;color:white;padding:14px;border-radius:10px}.tree{margin-left:12px;padding:12px 0 0 22px;border-left:2px solid #84b8b2}article{position:relative;border:1px solid #d4e4e2;padding:18px;border-radius:12px;margin:0 0 16px}article:before{content:"";position:absolute;left:-24px;top:30px;width:23px;border-top:2px solid #84b8b2}article h3{margin:0}ol{list-style:none;padding:0 0 0 10px}li{position:relative;border-left:2px solid #b4dcd5;padding:0 0 14px 20px}li:before{content:"";position:absolute;left:-6px;top:7px;background:#07877b;width:10px;height:10px;border-radius:50%}span{display:block;color:#536b79;font-size:14px}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}td,th{padding:10px;border:1px solid #d4e4e2;text-align:left;vertical-align:top;white-space:pre-wrap}th{background:#20475b;color:white}tr:nth-child(even){background:#f2f8f8}td:first-child{font-weight:700}.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #d4e4e2}em{font-style:normal}footer,nav{color:#536b79;font-size:13px;margin:20px 0}button{background:#006e63;color:white;padding:12px 18px;border:0;border-radius:9px;cursor:pointer}
+@media(max-width:560px){main{margin:0;border-radius:0}td,th{padding:5px;font-size:12px;word-break:normal}header{padding:18px}article{padding:12px}}
+@page{size:A4;margin:14mm}@media print{body,main{background:white;margin:0;padding:0;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}tr,li,.step,aside,header{break-inside:avoid}h2,h3,h4,.root{break-after:avoid}td,th{font-size:9pt;padding:6px}h2{margin-top:18px}article{break-inside:avoid}a{color:#145c57}}
+</style><main><header><time>${new Date().toLocaleDateString('ko-KR')}</time><b>MyMap / CAREER</b><h1>나의 실행 지도</h1>${esc(who.label)} · ${esc(who.stages[s.stage].label)}</header>
+<nav><button onclick="window.print()">인쇄 / PDF로 저장</button>　인쇄 창에서 ‘PDF로 저장’을 선택하세요.</nav>
+<aside><small>지금 먼저 할 일 · ${heading(s.topic)}</small><br><strong>${esc(plan(s.topic).actions[0])}</strong></aside>
+${v.boundary?'<p class="memo">꼭 지킬 조건 · '+esc(v.boundary)+'</p>':''}
+<h2>01　내가 선택한 경로</h2><div class="root">${esc(who.stages[s.stage].label)}</div><div class="tree">${route}</div>
+<h2>02　선택지 비교</h2>${compare}<h2>03　실행 순서와 판단 기준</h2>${steps}
+<footer>MyMap　/　개인용 실행 지도 · 공유하기 전에 메모와 소득 등 개인 정보를 확인하세요.</footer></main></html>`;
+}
+function download(){
+ const html=mapReport(d,s,label,fieldLabels),a=E('a');
+ a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ a.download='MyMap-실행지도-'+new Date().toISOString().slice(0,10)+'.html';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);WCResearch.record('plan_downloaded');
+}
 })();
