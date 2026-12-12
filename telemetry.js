@@ -6,7 +6,7 @@
  const endpoint=(()=>{try{if(!config.privacyContact?.trim())return null;const u=new URL(config.collectorUrl);return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash?u.origin+u.pathname.replace(/\/$/,''):null;}catch{return null;}})();
  async function post(path,payload){
   if(!endpoint)return {saved:false,local:true};
-  try{const r=await fetch(endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();return {saved:true,local:false};}catch{return {saved:false,local:false};}
+  try{const r=await fetch(endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const body=await r.json();if(body.saved!==true)throw Error();return {saved:true,local:false};}catch{return {saved:false,local:false};}
  }
  function reset(){metricsConsent=false;enabled=true;session=crypto.randomUUID();events.length=0;feedback.length=0;once.clear();}
  async function record(name){

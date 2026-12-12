@@ -1,0 +1,7 @@
+(function(root,f){if(typeof module==='object'&&module.exports)module.exports=f();else root.MyMapCare=f();})(typeof globalThis!=='undefined'?globalThis:this,function(){'use strict';
+const topics={role:'role',direction:'role',application:'rejection',interview:'rejection',stay:'rumination',salary:'rumination',loss:'rumination',care:'overload',return:'role',unclear:'rumination'};
+function recommended(ctx){if(ctx.urgent||(ctx.legacy&&ctx.category==='C18'))return null;if(ctx.legacy){if(ctx.category==='C03'||ctx.result==='boundary')return 'boundary';if(['workload','worktalk'].includes(ctx.result)||ctx.category==='C02')return 'overload';if(ctx.result==='career'||ctx.result==='skill')return 'role';return null;}return topics[ctx.topic]||null;}
+function get(d,s){const m=d.modules[s.module];if(!m)throw Error('알 수 없는 연습');return m;}
+function actions(d,s){const m=get(d,s);if(!m.options.some(x=>x.id===s.concern)||!m.checks.some(x=>x.id===s.check))throw Error('상황 선택 필요');if(s.module==='boundary'&&s.check==='1'||s.module==='rumination'&&s.check==='2')return m.actions.filter(x=>x.route==='support');return m.actions;}
+function plan(d,s){const m=get(d,s),a=actions(d,s).find(x=>x.id===s.action);if(!a)throw Error('현재 상황에 맞는 행동 선택 필요');const o=m.options.find(x=>x.id===s.concern),c=m.checks.find(x=>x.id===s.check);return {title:m.title,reflection:o.reflection,practice:o.practice,response:c.response,action:a};}
+return {recommended,actions,plan};});

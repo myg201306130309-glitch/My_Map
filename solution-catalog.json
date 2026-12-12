@@ -1,0 +1,1033 @@
+{
+  "version": "4.0",
+  "checked_at": "2026-11-24",
+  "providers": {
+    "linkedin": {
+      "id": "linkedin",
+      "title": "해당 직무 현직자 찾기",
+      "url": "https://www.linkedin.com/search/results/people/",
+      "detail": "고른 직무로 사람 검색을 엽니다. 같은 직무·산업의 경력을 확인한 후 아래 질문 문장을 활용하세요.",
+      "cost": "mixed",
+      "access": "로그인 필요 가능 · 연락 가능 범위는 상대방과 연결 상태에 따라 다름",
+      "mode": "people",
+      "partnership": "none",
+      "source": "https://www.linkedin.com/search/results/people/",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "free",
+      "actionCostNote": "현직자 검색은 무료 · 로그인이나 검색 제한이 있을 수 있으며 메시지·추가 기능은 유료일 수 있습니다."
+    },
+    "salary": {
+      "id": "salary",
+      "title": "기업별 급여 정보 비교",
+      "url": "https://www.saramin.co.kr/zf_user/salaries/total-salary/list",
+      "detail": "기업별 연봉을 살펴보세요. 평균·추정 자료이며 나의 직무·연차에 대한 확정 제안 금액은 아닙니다.",
+      "cost": "free",
+      "access": "기업명은 외부 화면에서 선택·검색",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.saramin.co.kr/zf_user/salaries/total-salary/list",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "survey": {
+      "id": "survey",
+      "title": "직무·산업별 연봉 범위 확인",
+      "url": "https://www.robertwalters.co.kr/our-services/salary-survey.html",
+      "detail": "직무별 연봉 조사서를 통해 협상 근거를 준비합니다. 기본급·성과급·복지 구성을 따로 비교하세요.",
+      "cost": "free",
+      "access": "자료 이용 시 정보 입력·신청 필요 가능",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.robertwalters.co.kr/our-services/salary-survey.html",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "recruiter": {
+      "id": "recruiter",
+      "title": "로버트 월터스에 이력서 등록",
+      "url": "https://www.robertwalters.co.kr/candidates/submit-your-cv.html",
+      "detail": "경력과 희망 직무를 서치펌에 직접 제출하는 화면입니다. 적합한 채용 건이 있을 때 연결되며 연락·채용을 보장하지 않습니다.",
+      "cost": "free",
+      "access": "외부에서 이력서·연락처 제출 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.robertwalters.co.kr/candidates/submit-your-cv.html",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "jobs": {
+      "id": "jobs",
+      "title": "경력 채용 포지션 확인",
+      "url": "https://www.robertwalters.co.kr/jobs.html",
+      "detail": "산업과 직무별 채용 포지션을 비교하고 공고에 공개된 조건을 확인하세요.",
+      "cost": "free",
+      "access": "외부 페이지에서 직무 필터 선택",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.robertwalters.co.kr/jobs.html",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "junior": {
+      "id": "junior",
+      "title": "신입·인턴 공고 확인",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/public/home",
+      "detail": "신입·인턴 공고의 업무와 필수 요건을 확인하여 경험을 쌓을 경로를 고르세요.",
+      "cost": "free",
+      "access": "지원은 외부 로그인·서류 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.saramin.co.kr/zf_user/jobs/public/home",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "mentor": {
+      "id": "mentor",
+      "title": "이력서·면접·직무 멘토 비교",
+      "url": "https://mentoring.inflearn.com/mentors",
+      "detail": "멘토 목록에서 본인 직무와 상담 목적을 확인하세요. IT 직무 중심이며 다른 직무는 LinkedIn 검색을 함께 활용하세요.",
+      "cost": "paid",
+      "access": "직무 검색·예약·결제는 외부에서 · 가격과 취소 조건 확인",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://mentoring.inflearn.com/mentors",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "psych": {
+      "id": "psych",
+      "title": "직업 흥미·가치관 검사 선택",
+      "url": "https://www.work24.go.kr/wk/r/c/1000/jobPsyExamList.do",
+      "detail": "현재 막힌 이유에 맞게 흥미 또는 가치관 검사를 선택하세요. 결과는 직업 선택의 참고 자료입니다.",
+      "cost": "free",
+      "access": "검사 실시 시 로그인 필요 가능",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.work24.go.kr/wk/r/c/1000/jobPsyExamList.do",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "care": {
+      "id": "care",
+      "title": "아이돌봄 신청 방법 바로 보기",
+      "url": "https://www.idolbom.go.kr/front/srvcUtztnGuide/srvcApply/regular",
+      "detail": "정기·단기 이용 절차를 확인합니다. 지역별 이용 가능 시간과 대기 여부를 확인한 뒤 근무 조건과 비교하세요.",
+      "cost": "mixed",
+      "access": "정부 지원 자격·본인부담·대기 확인 및 외부 신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.idolbom.go.kr/front/srvcUtztnGuide/srvcApply/regular",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "free",
+      "actionCostNote": "이용 안내 확인은 무료 · 실제 돌봄 이용료는 별도로 확인하세요."
+    },
+    "return": {
+      "id": "return",
+      "title": "가까운 새일센터 상담 찾기",
+      "url": "https://saeiledu.or.kr/home/center/list",
+      "detail": "취업을 희망하는 여성 대상 센터 목록입니다. 경력 공백 후 상담·훈련 가능 여부를 지역 센터에 확인하세요.",
+      "cost": "free",
+      "access": "대상 해당 시 이용 · 지역 선택 후 전화·방문 문의",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://saeiledu.or.kr/home/center/list",
+      "checked_at": "2026-11-24",
+      "verification": "공식 서비스 안내 확인; 로그인 이후 검색 결과·예약·결제는 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "ref_p01": {
+      "id": "ref_p01",
+      "title": "마인드카페 센터",
+      "url": "https://center.mindcafe.co.kr/",
+      "detail": "개인 상담 범위 문의. 해당 고민 전문성·비밀보장·비용은 예약 전 확인.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://center.mindcafe.co.kr/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p02": {
+      "id": "ref_p02",
+      "title": "프립",
+      "url": "https://www.frip.co.kr/",
+      "detail": "관심 활동 탐색. 원하는 종목·지역·초보 수준·환불 조건을 확인.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.frip.co.kr/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "group",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p03": {
+      "id": "ref_p03",
+      "title": "Forest",
+      "url": "https://www.forestapp.cc/",
+      "detail": "집중 타이머·차단·기록 도구. 반복 확인을 늘리면 사용을 줄이세요.",
+      "cost": "mixed",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.forestapp.cc/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "tool",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "mixed"
+    },
+    "ref_p04": {
+      "id": "ref_p04",
+      "title": "런데이",
+      "url": "https://health.runday.co.kr/",
+      "detail": "걷기·달리기 안내 앱. 상품별 비용·활동 적합성은 별도 확인.",
+      "cost": "mixed",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://health.runday.co.kr/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "tool",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "mixed"
+    },
+    "ref_p06": {
+      "id": "ref_p06",
+      "title": "호갱노노",
+      "url": "https://hogangnono.com/",
+      "detail": "아파트 후보 정보 비교. 계약·현장 정보는 별도 확인.",
+      "cost": "free",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://hogangnono.com/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "tool",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "ref_p07": {
+      "id": "ref_p07",
+      "title": "월부 · 너나위 커리큘럼",
+      "url": "https://weolbu.com/curriculum",
+      "detail": "내 집 마련 교육 후보. 실제 개설 과정·수준·가격·환불 조건 확인.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://weolbu.com/curriculum",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "course",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p08": {
+      "id": "ref_p08",
+      "title": "경장인 · 권리분석 개론",
+      "url": "https://weolbu.com/community/4073264/rights-analysis",
+      "detail": "무료 개론부터 확인. 유료 상품 추천이나 투자 권유가 아닙니다.",
+      "cost": "free",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://weolbu.com/community/4073264/rights-analysis",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "ref_p09": {
+      "id": "ref_p09",
+      "title": "CLASS101 · 리남 분야 탐색",
+      "url": "https://class101.net/ko/categories/604f1c9756c3676f1ed003b7",
+      "detail": "블로그 분야 후보 탐색. 특정 강의의 현재 판매·효과·수익은 확인하지 않았습니다.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://class101.net/ko/categories/604f1c9756c3676f1ed003b7",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "course",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p10": {
+      "id": "ref_p10",
+      "title": "CLASS101 · 드로우앤드류 소개",
+      "url": "https://blog.class101.net/ai-contents-product-planning-personal-class/",
+      "detail": "경험 기반 콘텐츠 기획 소개 자료. 유료 수강·수익 보장과 구분.",
+      "cost": "free",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://blog.class101.net/ai-contents-product-planning-personal-class/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    },
+    "ref_p11": {
+      "id": "ref_p11",
+      "title": "CLASS101 · 주언규PD 분야 탐색",
+      "url": "https://class101.net/ko/categories/604f1c9756c3676f1ed003b7",
+      "detail": "판매 교육 후보 탐색. 수수료·반품·손실 범위 계산 후 검토.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://class101.net/ko/categories/604f1c9756c3676f1ed003b7",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "course",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p12": {
+      "id": "ref_p12",
+      "title": "월부 · 정쟁이 실전 과정 후보",
+      "url": "https://weolbu.com/product/5400",
+      "detail": "기존 판매 경험자만 비교. 개설·수강 조건·가격 재확인 필요.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://weolbu.com/product/5400",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "course",
+      "access_flags": {
+        "online": true,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p13": {
+      "id": "ref_p13",
+      "title": "뱅크샐러드 서비스 소개",
+      "url": "https://go.banksalad.com/introduce01/",
+      "detail": "자산·소비 관리 기능 탐색. 연결 권한·상품별 비용 확인. 수기 정리도 가능합니다.",
+      "cost": "mixed",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://go.banksalad.com/introduce01/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "tool",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "mixed"
+    },
+    "ref_p14": {
+      "id": "ref_p14",
+      "title": "마인드카페 · 관계 상담 문의",
+      "url": "https://center.mindcafe.co.kr/",
+      "detail": "양쪽 참여 의사와 안전을 먼저 확인. 적합한 상담자·범위·비용 문의.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://center.mindcafe.co.kr/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p15": {
+      "id": "ref_p15",
+      "title": "마인드카페 · 부모·가족 상담 문의",
+      "url": "https://center.mindcafe.co.kr/",
+      "detail": "자녀 연령·갈등 내용에 맞는 전문성·범위·비용 확인.",
+      "cost": "paid",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://center.mindcafe.co.kr/",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "feedback",
+      "access_flags": {
+        "online": false,
+        "flexible": false,
+        "privacy_verified": false
+      },
+      "actionCost": "paid"
+    },
+    "ref_p16": {
+      "id": "ref_p16",
+      "title": "커리어넷",
+      "url": "https://www.career.go.kr/cloud/w/main/home",
+      "detail": "공식 직업정보·진로 탐색. 학교 선생님과 작은 활동을 비교해 보세요.",
+      "cost": "free",
+      "access": "외부 서비스에서 조건 확인·신청 필요",
+      "mode": "direct",
+      "partnership": "none",
+      "source": "https://www.career.go.kr/cloud/w/main/home",
+      "checked_at": "2026-11-07",
+      "verification": "이전 버전 참고 링크 유지 · 이번 수정에서 현재 상품·가격·신청 가능 여부 미검증",
+      "format": "self",
+      "access_flags": {
+        "online": true,
+        "flexible": true,
+        "privacy_verified": false
+      },
+      "actionCost": "free"
+    }
+  },
+  "topics": {
+    "direction": [
+      "linkedin",
+      "psych",
+      "junior"
+    ],
+    "application": [
+      "mentor",
+      "junior",
+      "linkedin"
+    ],
+    "interview": [
+      "mentor",
+      "linkedin"
+    ],
+    "salary": [
+      "survey",
+      "salary",
+      "recruiter"
+    ],
+    "loss": [
+      "salary",
+      "survey"
+    ],
+    "role": [
+      "linkedin",
+      "mentor"
+    ],
+    "care": [
+      "care"
+    ],
+    "stay": [
+      "linkedin",
+      "jobs",
+      "recruiter"
+    ],
+    "return": [
+      "junior",
+      "return",
+      "mentor"
+    ],
+    "unclear": [
+      "psych",
+      "linkedin"
+    ]
+  },
+  "legacy": {
+    "C01:body": [
+      "ref_p01"
+    ],
+    "C01:boundary": [
+      "ref_p01"
+    ],
+    "C01:counsel": [
+      "ref_p01"
+    ],
+    "C01:delivery": [],
+    "C01:eating": [],
+    "C01:emotion": [
+      "ref_p01"
+    ],
+    "C01:exercise": [
+      "ref_p02"
+    ],
+    "C01:explore": [],
+    "C01:group": [
+      "ref_p02"
+    ],
+    "C01:mealplan": [],
+    "C01:medical": [],
+    "C01:nutrition": [],
+    "C01:protect": [],
+    "C01:recipe": [],
+    "C01:regularmeal": [],
+    "C01:reviewplan": [],
+    "C01:routine": [
+      "ref_p03"
+    ],
+    "C01:selfworth": [
+      "ref_p01"
+    ],
+    "C01:small": [],
+    "C01:walk": [
+      "ref_p04"
+    ],
+    "C01:workload": [],
+    "C02:boundary": [
+      "ref_p01"
+    ],
+    "C02:care": [
+      "care"
+    ],
+    "C02:career": [
+      "linkedin",
+      "jobs"
+    ],
+    "C02:counsel": [
+      "ref_p01"
+    ],
+    "C02:draft": [
+      "mentor"
+    ],
+    "C02:explore": [],
+    "C02:family": [],
+    "C02:feedback": [
+      "mentor"
+    ],
+    "C02:group": [
+      "ref_p02"
+    ],
+    "C02:medical": [],
+    "C02:protect": [],
+    "C02:rest": [
+      "ref_p02"
+    ],
+    "C02:selfworth": [
+      "ref_p01"
+    ],
+    "C02:skill": [
+      "mentor"
+    ],
+    "C02:small": [],
+    "C02:support": [],
+    "C02:values": [],
+    "C02:workload": [],
+    "C02:worktalk": [],
+    "C03:boundary": [
+      "ref_p01"
+    ],
+    "C03:care": [
+      "care"
+    ],
+    "C03:counsel": [
+      "ref_p01"
+    ],
+    "C03:explore": [],
+    "C03:family": [],
+    "C03:medical": [],
+    "C03:pause": [],
+    "C03:protect": [],
+    "C03:selfworth": [
+      "ref_p01"
+    ],
+    "C03:small": [],
+    "C03:support": [],
+    "C03:values": [],
+    "C03:worktalk": [],
+    "C04:acute": [],
+    "C04:cash": [],
+    "C04:childsupport": [
+      "ref_p15"
+    ],
+    "C04:counsel": [
+      "ref_p01"
+    ],
+    "C04:couple": [
+      "ref_p14"
+    ],
+    "C04:explore": [],
+    "C04:facts": [],
+    "C04:legal": [],
+    "C04:medical": [],
+    "C04:protect": [],
+    "C04:small": [],
+    "C04:support": [],
+    "C04:talk": [
+      "ref_p01"
+    ],
+    "C04:values": [],
+    "C05:advanced": [
+      "ref_p12"
+    ],
+    "C05:asset": [
+      "ref_p13"
+    ],
+    "C05:auction": [
+      "ref_p08"
+    ],
+    "C05:blog": [
+      "ref_p09"
+    ],
+    "C05:brand": [
+      "ref_p10"
+    ],
+    "C05:budget": [
+      "ref_p13"
+    ],
+    "C05:cash": [],
+    "C05:compare": [],
+    "C05:counsel": [
+      "ref_p01"
+    ],
+    "C05:explore": [],
+    "C05:family": [],
+    "C05:goal": [],
+    "C05:homecourse": [
+      "ref_p07"
+    ],
+    "C05:job": [
+      "linkedin",
+      "jobs"
+    ],
+    "C05:legal": [],
+    "C05:medical": [],
+    "C05:protect": [],
+    "C05:region": [
+      "ref_p06"
+    ],
+    "C05:retire": [],
+    "C05:salary": [
+      "salary",
+      "survey",
+      "recruiter"
+    ],
+    "C05:sales": [
+      "ref_p11"
+    ],
+    "C05:sample": [
+      "mentor"
+    ],
+    "C05:skill": [
+      "mentor"
+    ],
+    "C05:small": [],
+    "C05:upgrade": [
+      "ref_p07"
+    ],
+    "C05:values": [],
+    "C06:acute": [],
+    "C06:boundary": [
+      "ref_p01"
+    ],
+    "C06:counsel": [
+      "ref_p01"
+    ],
+    "C06:emotion": [
+      "ref_p01"
+    ],
+    "C06:explore": [],
+    "C06:focus": [
+      "ref_p03"
+    ],
+    "C06:medical": [],
+    "C06:protect": [],
+    "C06:rest": [
+      "ref_p02"
+    ],
+    "C06:small": [],
+    "C06:support": [],
+    "C06:talk": [
+      "ref_p01"
+    ],
+    "C06:workload": [],
+    "C06:worktalk": [],
+    "C07:acute": [],
+    "C07:boundary": [
+      "ref_p01"
+    ],
+    "C07:compare": [],
+    "C07:counsel": [
+      "ref_p01"
+    ],
+    "C07:explore": [],
+    "C07:grief": [
+      "ref_p01"
+    ],
+    "C07:group": [
+      "ref_p02"
+    ],
+    "C07:medical": [],
+    "C07:protect": [],
+    "C07:rest": [
+      "ref_p02"
+    ],
+    "C07:selfworth": [
+      "ref_p01"
+    ],
+    "C07:skill": [
+      "mentor"
+    ],
+    "C07:small": [],
+    "C07:support": [],
+    "C07:talk": [
+      "ref_p01"
+    ],
+    "C07:values": [],
+    "C08:complete": [
+      "ref_p03"
+    ],
+    "C08:counsel": [
+      "ref_p01"
+    ],
+    "C08:draft": [
+      "mentor"
+    ],
+    "C08:emotion": [
+      "ref_p01"
+    ],
+    "C08:explore": [],
+    "C08:feedback": [
+      "mentor"
+    ],
+    "C08:medical": [],
+    "C08:protect": [],
+    "C08:routine": [
+      "ref_p03"
+    ],
+    "C08:skill": [
+      "mentor"
+    ],
+    "C08:small": [],
+    "C08:support": [],
+    "C08:talk": [
+      "ref_p01"
+    ],
+    "C08:values": [],
+    "C09:acute": [],
+    "C09:addiction": [],
+    "C09:cash": [],
+    "C09:counsel": [
+      "ref_p01"
+    ],
+    "C09:explore": [],
+    "C09:family": [],
+    "C09:focus": [
+      "ref_p03"
+    ],
+    "C09:medical": [],
+    "C09:protect": [],
+    "C09:small": [],
+    "C09:support": [],
+    "C09:withdrawal": [],
+    "C10:checking": [
+      "ref_p01"
+    ],
+    "C10:counsel": [
+      "ref_p01"
+    ],
+    "C10:doctorquestions": [],
+    "C10:explore": [],
+    "C10:grief": [
+      "ref_p01"
+    ],
+    "C10:medical": [],
+    "C10:protect": [],
+    "C10:small": [],
+    "C10:support": [],
+    "C11:career": [
+      "linkedin",
+      "jobs"
+    ],
+    "C11:compare": [],
+    "C11:counsel": [
+      "ref_p01"
+    ],
+    "C11:explore": [],
+    "C11:facts": [],
+    "C11:feedback": [
+      "mentor"
+    ],
+    "C11:medical": [],
+    "C11:protect": [],
+    "C11:rest": [
+      "ref_p02"
+    ],
+    "C11:selfworth": [
+      "ref_p01"
+    ],
+    "C11:skill": [
+      "mentor"
+    ],
+    "C11:small": [],
+    "C11:support": [],
+    "C11:talk": [
+      "ref_p01"
+    ],
+    "C11:values": [],
+    "C11:workload": [],
+    "C11:worktalk": [],
+    "C12:complete": [
+      "ref_p03"
+    ],
+    "C12:counsel": [
+      "ref_p01"
+    ],
+    "C12:draft": [
+      "mentor"
+    ],
+    "C12:explore": [],
+    "C12:feedback": [
+      "mentor"
+    ],
+    "C12:focus": [
+      "ref_p03"
+    ],
+    "C12:group": [
+      "ref_p02"
+    ],
+    "C12:medical": [],
+    "C12:protect": [],
+    "C12:routine": [
+      "ref_p03"
+    ],
+    "C12:skill": [
+      "mentor"
+    ],
+    "C12:small": [],
+    "C12:values": [],
+    "C12:workload": [],
+    "C13:career": [
+      "linkedin",
+      "jobs"
+    ],
+    "C13:counsel": [
+      "ref_p01"
+    ],
+    "C13:evidence": [],
+    "C13:explore": [],
+    "C13:feedback": [
+      "mentor"
+    ],
+    "C13:legal": [],
+    "C13:medical": [],
+    "C13:protect": [],
+    "C13:small": [],
+    "C13:support": [],
+    "C13:talk": [
+      "ref_p01"
+    ],
+    "C13:values": [],
+    "C13:workload": [],
+    "C13:worktalk": [],
+    "C14:boundary": [
+      "ref_p01"
+    ],
+    "C14:counsel": [
+      "ref_p01"
+    ],
+    "C14:evidence": [],
+    "C14:explore": [],
+    "C14:facts": [],
+    "C14:group": [
+      "ref_p02"
+    ],
+    "C14:legal": [],
+    "C14:medical": [],
+    "C14:protect": [],
+    "C14:rest": [
+      "ref_p02"
+    ],
+    "C14:small": [],
+    "C14:support": [],
+    "C15:care": [
+      "care"
+    ],
+    "C15:counsel": [
+      "ref_p01"
+    ],
+    "C15:couple": [
+      "ref_p14"
+    ],
+    "C15:explore": [],
+    "C15:family": [],
+    "C15:medical": [],
+    "C15:parent": [
+      "ref_p15"
+    ],
+    "C15:protect": [],
+    "C15:small": [],
+    "C15:student": [
+      "ref_p16"
+    ],
+    "C16:counsel": [
+      "ref_p01"
+    ],
+    "C16:couple": [
+      "ref_p14"
+    ],
+    "C16:explore": [],
+    "C16:facts": [],
+    "C16:medical": [],
+    "C16:protect": [],
+    "C16:relationship": [
+      "ref_p14"
+    ],
+    "C16:small": [],
+    "C16:talk": [
+      "ref_p01"
+    ],
+    "C16:values": [],
+    "C17:boundary": [
+      "ref_p01"
+    ],
+    "C17:counsel": [
+      "ref_p01"
+    ],
+    "C17:explore": [],
+    "C17:facts": [],
+    "C17:grief": [
+      "ref_p01"
+    ],
+    "C17:group": [
+      "ref_p02"
+    ],
+    "C17:medical": [],
+    "C17:protect": [],
+    "C17:small": [],
+    "C17:support": [],
+    "C17:talk": [
+      "ref_p01"
+    ],
+    "C17:values": [],
+    "C18:counsel": [],
+    "C18:explore": [],
+    "C18:medical": [],
+    "C18:protect": [],
+    "C18:skill": [],
+    "C18:small": [],
+    "C18:student": [
+      "ref_p16"
+    ],
+    "C18:support": [],
+    "C18:talk": [],
+    "C18:values": []
+  }
+}
