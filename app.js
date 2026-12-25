@@ -1,5 +1,5 @@
 (async function(){
- 'use strict';const app=document.getElementById('app');let registry=[],journey,offers=[],view={page:'home'},counter=0;const snapshots=new Map();let eligible=false;
+ 'use strict';const archiveKey='MyMap.review.66';const app=document.getElementById('app');let registry=[],journey,offers=[],view={page:'home'},counter=0;const snapshots=new Map();let eligible=false;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const b=(text,fn,cls='option')=>{const n=el('button',text,cls);n.type='button';n.onclick=fn;return n;};
  const p=(t,c)=>el('p',t,c),clone=x=>JSON.parse(JSON.stringify(x));
@@ -10,7 +10,7 @@
  function back(){window.history.back();}
  function change(fn){try{fn();remember();render();}catch(e){app.append(p(e.message,'error'));}}
  function start(cid,node,pilot=false,consent=false){journey.start(cid,node);eligible=pilot;WCResearch.reset();WCResearch.allow(consent);if(eligible)WCResearch.record('journey_started');go('journey');}
- function choose(i){change(()=>{journey.choose(i);if(journey.state.mode==='result'){if(journey.result().urgent)telemetryOff();else if(eligible)WCResearch.record('journey_completed');}});}
+ function choose(i){change(()=>{journey.choose(i);if(journey.state.mode==='common'&&journey.state.node==='M1'){journey.state.mode='result';journey.state.prefs.cost='free';}if(journey.state.mode==='result'){if(journey.result().urgent)telemetryOff();else if(eligible)WCResearch.record('journey_completed');}});}
  function telemetryOff(){eligible=false;WCResearch.suspend();}
  document.getElementById('brand').onclick=e=>{e.preventDefault();go('home');};
  document.getElementById('nav-tools').onclick=()=>go('tools');document.getElementById('nav-all').onclick=()=>location.href='career.html'+(['c01','c02'].includes(new URLSearchParams(location.search).get('source'))?'?source='+new URLSearchParams(location.search).get('source'):'');document.getElementById('nav-feedback').onclick=()=>location.href='review.html';
@@ -22,11 +22,77 @@
  try{const read=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path+' 파일을 불러올 수 없습니다.');return r.json();};registry=await read('categories.json');const [common,catalog,...ds]=await Promise.all([read('common-flow.json'),read('offers.json'),...registry.map(x=>read(x.file))]);offers=catalog.offers;ds.forEach((d,i)=>{if(d.category_id!==registry[i].id||d.schema_version!=='3.0')throw Error('질문 파일 버전이 맞지 않습니다.');});journey=new MNEngine.Journey(Object.fromEntries(ds.map(d=>[d.category_id,d])),common,{});remember(true);render();if(new URLSearchParams(location.search).get('review')==='all')go('all');}catch(e){app.replaceChildren(el('h1','파일을 불러오지 못했습니다'),p(e.message,'error'),p('site 폴더 안의 파일 전체를 함께 업로드하고 웹 주소로 열어주세요.'),b('다시 불러오기',()=>location.reload(),'primary'));}
  function heading(eyebrow,title,subtitle){app.append(p(eyebrow,'eyebrow'),el('h1',title));if(subtitle)app.append(p(subtitle,'muted'));}
  function render(){app.className=['home','all','tools'].includes(view.page)?'':'narrow';app.replaceChildren();if(view.page==='home')home();else if(view.page==='intro')intro();else if(view.page==='all')all();else if(view.page==='journey')tree();else if(view.page==='tools')toolList();else if(view.page==='tool'){app.append(b('이전 화면',back,'quiet'));WCTools.render(view.tool,app,{track:eligible});}else if(view.page==='feedback')feedback();window.scrollTo({top:0,behavior:'instant'});}
+ // Previous 18 trees: only save selected option identifiers, never notes or care exercises.
+
+ function archiveHome(parent){
+  try{
+   const saved=JSON.parse(localStorage.getItem(archiveKey));if(!saved)return;
+   if(!(saved.until>Date.now())){localStorage.removeItem(archiveKey);return;}
+   const row=el('div');
+   row.append(b('지난 고민 카드 열기',()=>{
+    try{
+     const answers=saved.path.map(([category,node,option])=>{
+      const q=journey.data[category].questions[node];return {category,node,option,question:q.text,answer:q.options.find(o=>o.id===option).label};
+     });
+     const {category,pending,status,run,outcome,prefs}=saved;
+     if(!answers.length||journey.data[category].solutions[pending].urgent)throw Error();
+     journey.start(category);Object.assign(journey.state,{answers,mode:'result',pending,status,run,outcome,prefs,archive:true});
+     telemetryOff();go('journey');
+    }catch{row.append(p('기록을 열 수 없습니다. 새로 시작해 주세요.'));}
+   }),b('지난 고민 카드 삭제',()=>{localStorage.removeItem(archiveKey);row.remove();},'quiet'));
+   parent.append(row);
+  }catch{}
+ }
+ function previousCard(s,r,personal){
+  const wrap=el('section',undefined,'first-step'),note=p('');app.append(wrap);
+  const routes={
+   C01:'가장 준비하기 쉬운 한 끼의 시간과 준비 여건을 대조하세요.',C02:'가장 부담스러운 일을 하나만 골라 줄일 범위와 마감을 나눠 보세요.',
+   C03:'당장 대답하지 않고 답할 시간을 먼저 요청해 보세요.',C04:'확인된 사실과 추측을 나누고 법률 판단은 변호사와 확인하세요.',
+   C05:'확정된 금액과 가정한 금액을 나눠 보세요. 계약 판단은 금융 전문가와 확인하세요.',C06:'불편했던 장면 하나에서 바꾸고 싶은 조건을 찾아보세요.',
+   C07:'지금 부담이 가장 적은 도움 한 가지를 고르세요. 생활이 어렵다면 정신건강 전문가와 상의하세요.',
+   C08:'이번 작업의 최소 완료 기준만 한 줄 정하세요.',C09:'혼자 바꾸기 어려운 장면 하나를 중독 상담 전문가와 상의하세요.',
+   C10:'궁금한 점 한 가지만 정리해 진료 때 의료진과 확인하세요.',C11:'결과물 하나에서 개선할 점 한 가지만 요청하세요.',
+   C12:'다시 시작할 수 있는 가장 작은 행동을 한 번만 해보세요.',C13:'합의되지 않은 업무 기준 한 가지를 구분하세요.',
+   C14:'혼자 대면하지 말고 신뢰할 수 있는 보호자나 담당 창구와 안전한 방법을 확인하세요.',
+   C15:'아이에게 필요한 변화 한 가지만 합의할 수 있는지 살펴보세요.',C16:'관계에서 지키고 싶은 경계 한 가지를 정하세요.',
+   C17:'상대의 의도와 실제로 들은 말을 나눠 보세요.',C18:'관심 활동을 학교에서 체험할 수 있는지 진로 선생님과 확인하세요.'
+  };
+  const opts=['아직 선택하지 않음','실제로 가능했어요','실행하기 어려웠어요','아직 판단하기 어려워요'];
+  s.status||='미확인';s.run||='시작 전';s.outcome||=opts[0];
+  function save(){
+   if(!s.archive)return;
+   try{const {category,pending,status,run,outcome,prefs}=s;localStorage.setItem(archiveKey,JSON.stringify({category,pending,status,run,outcome,prefs,path:s.answers.map(a=>[a.category,a.node,a.option]),until:Date.now()+7*86400000}));note.textContent='이 브라우저에 저장했습니다.';}
+   catch{s.archive=false;note.textContent='저장할 수 없습니다.';}
+  }
+  function draw(){
+   const i=opts.indexOf(s.outcome),fallback=routes[s.category];
+   const task=[personal.today,r.review,fallback,'“'+s.answers.at(-1).answer+'” 상황이 다시 생길 때, 달라져야 할 조건 한 가지만 표시하세요.'][i];
+   const proof=[r.review,'이 방법이 필요했던 상황에서 부담이 줄었는지 살펴보세요.','기존 방법보다 부담이 작고 안전한지 먼저 보세요.',r.review][i];
+   const rows=[['내 고민의 핵심',journey.data[s.category].title],['선택한 상황',s.answers.at(-1).answer],['가능한 방향',i===2?'같은 방법을 반복하지 않고 조건부터 조정합니다.':personal.why],['지금 해볼 한 가지',task],['판단 기준',proof]];
+   const model={rows,links:[],status:s.status,run:s.run,known:i>0?s.outcome:''};
+   wrap.innerHTML=Resolution.html(model);
+   s.cardText=wrap.innerText;
+   const copyNotice=p('');
+   wrap.append(b('행동 복사',async()=>{try{await navigator.clipboard.writeText(task);copyNotice.textContent='복사했습니다.';}catch{copyNotice.textContent='행동 문장을 길게 눌러 복사하세요.';}},'primary'),copyNotice);
+   function select(key,title,values){
+    const l=el('label',title),sel=el('select');sel.setAttribute('aria-label',title);values.forEach(t=>sel.append(el('option',t)));sel.value=s[key];
+    sel.onchange=()=>{s[key]=sel.value;if(key==='status')s.outcome=opts[0];if(key==='outcome')s.run='시작 전';delete s.solutionChoice;save();remember(true);render();};l.append(sel);wrap.append(l);
+   }
+   select('status','확인 상태',['미확인','확인 중','확인함']);if(s.status==='확인함')select('outcome','실제 확인 결과',opts);
+   select('run','행동 진행',['시작 전','실행 중','실행함']);
+   wrap.append(p('선택 시 고민을 유추할 수 있는 선택 기록과 상태를 이 브라우저에 한 건, 최대 7일간 보관합니다. 공용 기기에서는 저장하지 마세요.','fine'),
+   b('고민 카드 저장 · 선택',()=>{s.archive=true;save();remember(true);},'quiet'),b('지난 고민 카드 삭제',()=>{s.archive=false;localStorage.removeItem(archiveKey);note.textContent='삭제했습니다.';remember(true);},'quiet'),note);
+   const report=()=>'<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyMap</title><style>body{max-width:42em;margin:auto;padding:5%;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}section,li{break-inside:avoid}strong{color:#126658}p{margin:0 0 1em}</style><h1>MyMap</h1>'+Resolution.html(model)+ '<h2>선택한 경로</h2>'+s.answers.map(a=>{const t=el('li',a.question+' · '+a.answer);return t.outerHTML;}).join('')+'</html>';
+   wrap.append(b('실행 지도 내려받기 · HTML',()=>WCTools.download('MyMap.html',report(),'text/html;charset=utf-8'),'quiet'),b('인쇄 / PDF로 저장',()=>{const w=window.open('','_blank');if(w){w.document.write(report());w.document.close();w.print();}},'quiet'));
+  }
+  draw();
+ }
+
  function home(){
  const hero=el('section',undefined,'hero'),copy=el('div',undefined,'hero-copy');copy.append(p('MYMAP · 내 고민의 다음 방향','eyebrow'),el('h1','알아본 건 많은데,\n왜 결정은 어려울까요?'),p('어떤 일을 할지, 지금 하는 일을 계속할지. 이미 아는 것과 아직 막힌 지점을 나누고 나만의 다음 행동을 정리해 보세요.','muted'),b('내 고민 정리하기',()=>location.href='career.html'+(['c01','c02'].includes(new URLSearchParams(location.search).get('source'))?'?source='+new URLSearchParams(location.search).get('source'):''),'primary'),p('회원가입 없이 · 무료 실행 지도 · 이 브라우저에 저장은 선택','fine'));
  const art=el('section',undefined,'first-step example');
  art.append(el('small','실행 지도 예시'),el('h2','이직 후 하교 시간에 맞출 수 있을까?'),el('strong','새 회사 제안 담당자에게'),el('blockquote',MapStep.sample),p('조정 가능한 요일과 퇴근 시각을 확인한 뒤 이동 시간을 더해 보세요.'));
- const saved=MapStep.read();
+ archiveHome(copy);const saved=MapStep.read();
  if(saved){
  const row=el('div');row.append(b(saved.view==='result'?'지난 실행 지도 열기':'지난 고민 이어보기',()=>location.href='career.html#resume','primary'),b('저장한 실행 지도 삭제',()=>{try{localStorage.removeItem(MapStep.key);row.remove()}catch{alert('삭제하지 못했습니다. 브라우저 설정을 확인하세요.')}},'quiet'));copy.append(row);
  }
@@ -49,11 +115,11 @@
   const safety=el('details');safety.append(el('summary','안전·건강 도움이 먼저 필요해요'));['protect','medical'].forEach((key,i)=>safety.append(b(i?'신체 증상·큰 생활 어려움이 있어요':'위협·강압으로 안전이 걱정돼요',()=>change(()=>{telemetryOff();journey.safety(key);})))) ;app.append(safety);history();
  }
  function history(){if(!journey.state?.answers.length)return;const d=el('details');d.append(el('summary','지금까지 선택한 상황'));const list=el('ol',undefined,'summary-list');journey.summary().forEach(a=>list.append(el('li',a.question+' / '+a.answer)));d.append(list);app.append(d);}
- function result(){const s=journey.state,r=journey.result(),personal=journey.personalized();if(r.urgent)telemetryOff();heading(r.urgent?'안전과 도움이 먼저입니다':'당신의 다음 한 걸음',r.title);app.querySelector('h1').classList.add('result-title');const why=el('div',undefined,'panel');why.append(el('h2','이 안내를 제안하는 이유'),p(personal.why));app.append(why);
-  const action=el('div',undefined,'panel '+(r.urgent?'urgent':'highlight'));action.append(el('span','무료 · 지금 할 수 있는 일','badge'),el('h2','오늘 한 가지'),p(personal.today),el('h3','다음에 확인할 것'),p(r.review));app.append(action);
+ function result(){const s=journey.state,r=journey.result(),personal=journey.personalized();if(r.urgent)telemetryOff();heading(r.urgent?'안전과 도움이 먼저입니다':'당신의 다음 한 걸음',r.title);app.querySelector('h1').classList.add('result-title');if(!r.urgent)previousCard(s,r,personal);else{const why=el('div',undefined,'panel');why.append(el('h2','이 안내를 제안하는 이유'),p(personal.why));app.append(why);
+  const action=el('div',undefined,'panel '+(r.urgent?'urgent':'highlight'));action.append(el('span','무료 · 지금 할 수 있는 일','badge'),el('h2','오늘 한 가지'),p(personal.today),el('h3','다음에 확인할 것'),p(r.review));app.append(action);}
   if(!r.urgent){if(r.id==='salary')calculator();const tool=WCPilot.toolFor(r.id);if(tool){app.append(b('내 상황을 실행표로 정리하기',()=>{go('tool',{tool});if(eligible)WCResearch.record('tool_opened');},'primary'));}
-   const download=b('안내와 참여 코드 내려받기',()=>{WCTools.download('MyMap-plan.txt',[r.title,personal.why,personal.today,r.review,s.solutionChoice?.solutionSummary||'',s.solutionChoice?.solutionWhen||'','선택적 후속 의견 참여 코드: '+WCResearch.id(),'일주일 뒤 원하시면 이용 후 의견에서 실제 실행 여부를 남겨주세요.'].join('\n\n'));if(eligible)WCResearch.record('plan_downloaded');},'quiet');app.append(download);
-   showOffers();if(MyMapCare.recommended({legacy:true,category:s.category,result:r.id,urgent:r.urgent})){s.careState||={};MyMapCareUI.mount(app,{legacy:true,category:s.category,result:r.id,urgent:r.urgent},s.careState);}app.append(b('다른 도움 방식으로 보기',()=>change(()=>journey.changeFormat()),'quiet'),b('이 안내에 의견 남기기',()=>go('feedback',{stage:'immediate'}),'quiet'));
+   const download=b('안내와 참여 코드 내려받기',()=>{WCTools.download('MyMap-plan.txt',[r.title,s.cardText,s.solutionChoice?.solutionSummary||'',s.solutionChoice?.solutionWhen||'','선택적 후속 의견 참여 코드: '+WCResearch.id(),'일주일 뒤 원하시면 이용 후 의견에서 실제 실행 여부를 남겨주세요.'].join('\n\n'));if(eligible)WCResearch.record('plan_downloaded');},'quiet');app.append(download);
+   if(!s.outcome||s.outcome==='아직 선택하지 않음')showOffers();if(MyMapCare.recommended({legacy:true,category:s.category,result:r.id,urgent:r.urgent})){s.careState||={};MyMapCareUI.mount(app,{legacy:true,category:s.category,result:r.id,urgent:r.urgent},s.careState);}app.append(b('선택 · 이용 조건 세부 설정',()=>change(()=>{journey.changeFormat();s.node='M1';}),'quiet'),b('다른 도움 방식으로 보기',()=>change(()=>journey.changeFormat()),'quiet'),b('이 안내에 의견 남기기',()=>go('feedback',{stage:'immediate'}),'quiet'));
   }
   history();app.append(p('선택한 응답에 따른 정보 안내이며, 고민의 원인이나 관계의 정답을 판정하지 않습니다.','fine'));
  }
