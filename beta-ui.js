@@ -2,7 +2,7 @@
 const E=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};let consent=false;
 function safeLink(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
 function source(){const v=new URLSearchParams(location.search).get('source');return ['c01','c02'].includes(v)?v:'c00';}
-function privacy(parent,reset){const d=E('details'),c=WC_CONFIG;d.append(E('summary','입력 정보·선택적 참여 안내'),E('p','고민 답변과 메모는 이 탭에서 처리하며 새로고침하면 사라집니다. 내려받은 문서는 직접 보관·삭제하세요.'));
+function privacy(parent,reset){const d=E('details'),c=WC_CONFIG;d.append(E('summary','입력 정보·선택적 참여 안내'),E('p','기본적으로 답변과 메모는 새로고침하면 사라집니다. 이어보기를 켜면 이 브라우저에 저장하며 마지막 저장 후 7일이 지나면 다음 접속 때 삭제합니다. 내려받은 문서는 직접 보관·삭제하세요.'));
 if(WCResearch.status().configured){d.append(E('p','동의한 경우에만 임의 참여 코드, 시작·완료·도구 사용·외부 연결 클릭, 상황 집단과 홍보 코드(c00~c02)를 서비스 개선에 사용합니다. 질문 답변·메모·마음 정리 내용은 보내지 않습니다. 선택형 피드백에는 별도 동의를 받습니다.'),E('p',`보관 기간: ${c.retentionDays}일. 문의·삭제 요청: ${c.privacyContact}`));const b=E('button','통계 동의 철회');b.onclick=()=>{consent=false;WCResearch.allow(false);b.textContent='동의를 철회했습니다. 기존 기록 삭제는 문의처에 참여 코드를 알려주세요.';};const code=E('p','삭제 요청용 참여 코드: '+WCResearch.id());d.addEventListener('toggle',()=>{code.textContent='삭제 요청용 참여 코드: '+WCResearch.id();});d.append(b,code);}
 else d.append(E('p','현재 통계·피드백 수집 서버가 연결되지 않아 자동 전송하지 않습니다. 외부 설문을 선택하면 해당 설문의 안내를 확인한 뒤 직접 제출합니다.'));
 if(reset){const b=E('button','입력 지우고 시작하기');b.onclick=()=>{consent=false;reset();};d.append(b);}parent.append(d);}
